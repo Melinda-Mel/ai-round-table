@@ -1,19 +1,41 @@
 # AI Round Table · AI多窗口同步消息
 
-把同一个问题同时发给多个 AI 窗口，各家回答并排对比，再由裁判给出综合答案的网页。打开链接不用登录就能看到完整界面和虚构预览示例；用邮箱或手机验证码登录后，只看自己账号名下的问答记录，别人看不到你的，你也看不到别人的。
+把同一个问题同时发给 9 家 AI 窗口，各家回答并排对比，再由一位裁判（DeepSeek Harness）通读全部回答、给出综合答案。打开链接不用登录就能看到完整界面和虚构预览示例；用邮箱或手机验证码登录后，只看自己账号名下的问答记录，别人看不到你的，你也看不到别人的。
 
-AI Round Table: send one question to multiple AI windows at once, compare their answers side by side, and let a referee model write the synthesized answer. Open the link without logging in to see the full interface with fictional preview samples; log in with an email or phone verification code to see only the Q&A records under your own account — others cannot see yours, and you cannot see theirs.
+AI Round Table: ask one question across 9 AI windows at once, compare their answers side by side, and let a referee (DeepSeek Harness) read them all and write one synthesized answer. Open the link without logging in to see the full interface with fictional preview samples; log in with an email or phone verification code to see only the Q&A records under your own account — others cannot see yours, and you cannot see theirs.
 
 - 打开地址 | Open: https://melinda-mel.github.io/ai-round-table/
 - 语言 | Language: 中文 / English
 
 ## 能做什么 | What it does
 
-- 未登录：完整版界面 + 2 轮虚构预览示例（各家回答卡片、裁判综合、提问框、App 胶囊），点提问会提示先登录。| Logged out: full interface plus 2 fictional preview rounds (answer cards, referee summary, question box, app chips); asking prompts you to log in.
-- 登录：支持邮箱或手机号 + 6 位验证码，国外也能用。| Login: email or phone with a 6-digit one-time code, works worldwide.
-- 登录后：网页上提问会排进云端队列，由你电脑上的「AI多窗口同步消息」执行，结果自动同步回来；电脑没开时问题先等着。| After login: questions asked on the web are queued in the cloud and executed by the 「AI多窗口同步消息」 client on your own computer, then synced back automatically; if the computer is offline the question waits.
+- **一次提问，9 家并排**：同一个问题同时发到 Codex、豆包、DeepSeek Harness、Claude、WorkBuddy、Antigravity、Muse、Grok、Grok Bot，回答左右排列，一眼看出谁说得更好。| **One question, 9 answers side by side**: send the same question to Codex, Doubao, DeepSeek Harness, Claude, WorkBuddy, Antigravity, Muse, Grok and Grok Bot; compare them in one view.
+- **裁判综合**：DeepSeek Harness 通读全部回答，输出综合答案、差异小结、各家独有观点、分歧与共识。| **Referee summary**: DeepSeek Harness reads every answer and writes the synthesized answer, differences, each model's unique points, disagreements and consensus.
+- **追问与重试**：对某一轮继续追问，或单独让没答好的那家重跑，不用整轮重来。| **Follow-up & retry**: ask a follow-up, or re-run just the one model that missed — no need to restart the whole round.
+- **登录隔离**：邮箱或手机号 + 6 位验证码登录，国外也能用；每个人只看自己的记录。| **Private by login**: email or phone with a 6-digit one-time code, works worldwide; everyone sees only their own records.
+- **未登录先看**：不开账号也能看到完整界面和 2 轮虚构问答示例，点提问时才提示登录。| **Browse first**: no account needed to see the full UI and 2 fictional preview rounds; login is only prompted when you ask.
+
+## 怎么运作 | How it works
+
+这套东西分三层，网页只是你看结果的地方，真正发消息的是你自己电脑上的 AI 客户端：
+
+1. **网页提问** → 登录后的问题进入云端队列，电脑没开机就先排队等着。| **Web**: after login, your question enters a cloud queue; if your computer is off, it waits.
+2. **本机客户端执行** → 你电脑上的「AI多窗口同步消息」定时取走队列里的问题，操控那 9 个 AI 窗口逐个发送、抓取回答。| **Local client**: the "AI multi-window sync" app on your computer picks up queued questions and drives the 9 AI windows to send and collect answers.
+3. **结果同步回来** → 各家回答和裁判综合写回云端，网页自动刷新显示，不用手动刷。| **Sync back**: answers and the referee summary are written back to the cloud and the page updates automatically.
+
+## 隐私 | Privacy
+
+- 未登录是纯展示，示例问答是虚构的，不读也不写任何真实数据。| Logged out is display-only: samples are fictional and no real data is read or written.
+- 登录后通过邮箱/手机验证码识别账号，每个账号的数据用行级权限隔开，别人看不到。| Login identifies you by a one-time code; row-level access control keeps each account's data separate and private.
 
 ## 仓库结构 | Repository layout
 
 - `index.html`：GitHub Pages 入口页，整页内嵌线上完整版（云端接口按域名校验跨域，所以登录与数据仍走云端域名；Safari / iOS 会自动整页跳转）。| `index.html`: GitHub Pages entry page that embeds the full online page (the cloud API checks the origin, so login and data still go through the cloud domain; Safari / iOS jumps to it directly).
-- `page/`：当前线上完整版页面的源文件快照（`index.html` + `assets/icons/` 图标）。| `page/`: snapshot of the source files of the current full online page (`index.html` + `assets/icons/`).
+- `page/`：当前线上完整版页面的源文件快照（`index.html` + `assets/icons/` 图标），与本仓库发布时的线上版本一致。| `page/`: snapshot of the source files of the current full online page (`index.html` + `assets/icons/`), matching the live version at release time.
+
+## 近期改进 | Recent improvements
+
+- 点「新话题」后页面立刻清空旧内容，不再等待云端回传。| "New topic" now clears the page instantly instead of waiting for the cloud.
+- 修复裁判卡重复出现「综合答案」标题、以及把提问原文当答案开头的问题。| Fixed duplicate "synthesized answer" headings and the referee echoing the question as its answer.
+- 修复裁判长文本丢字导致的超时、假死，以及豆包消息偶发发送失败。| Fixed timeouts from lost characters in long referee prompts, frozen states, and occasional Doubao send failures.
+- 手机端裁判卡不再横向溢出；补齐 favicon。| Fixed mobile horizontal overflow on the referee card and added a favicon.
