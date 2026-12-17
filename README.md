@@ -4,7 +4,7 @@
 
 AI Round Table: send one question to multiple AI windows at once, compare their answers side by side, and let a referee model write the synthesized answer. Open the link without logging in to see the full interface with fictional preview samples; log in with an email or phone verification code to see only the Q&A records under your own account — others cannot see yours, and you cannot see theirs.
 
-- 打开地址 | Open: https://melinda-mel.github.io/ai-compare/
+- 打开地址 | Open: https://melinda-mel.github.io/ai-round-table/
 - 语言 | Language: 中文 / English
 
 ## 能做什么 | What it does
