@@ -11,6 +11,21 @@ AI Round Table: ask one question across 9 AI windows at once, compare their answ
 - 打开地址 | Open: https://melinda-mel.github.io/ai-round-table/
 - 语言 | Language: 中文 / English
 
+## 界面预览 | Screenshots
+
+一次提问，9 家回答并排，裁判给出综合答案与差异对比。| One question, 9 answers side by side, with a referee summary and differences.
+
+<table>
+  <tr>
+    <td width="50%" align="center"><b>提问 + 裁判综合 | Ask & referee summary</b></td>
+    <td width="50%" align="center"><b>各家回答对比 | Side-by-side answers</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshot-referee.png" alt="提问区、9 家 AI 胶囊与裁判综合卡" width="100%"></td>
+    <td><img src="docs/screenshot-answers.png" alt="各家 AI 回答并排卡片" width="100%"></td>
+  </tr>
+</table>
+
 ## 能做什么 | What it does
 
 - **一次提问，9 家并排**：同一个问题同时发到 Codex、豆包、DeepSeek Harness、Claude、WorkBuddy、Antigravity、Muse、Grok、Grok Bot，回答左右排列，一眼看出谁说得更好。| **One question, 9 answers side by side**: send the same question to Codex, Doubao, DeepSeek Harness, Claude, WorkBuddy, Antigravity, Muse, Grok and Grok Bot; compare them in one view.
