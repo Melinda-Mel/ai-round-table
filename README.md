@@ -4,16 +4,16 @@
 
 <h1 align="center">AI Round Table · AI多窗口同步消息</h1>
 
-把同一个问题同时发给 9 家 AI 窗口，各家回答并排对比，再由一位裁判（DeepSeek Harness）通读全部回答、给出综合答案。打开链接不用登录就能看到完整界面和虚构预览示例；用邮箱或手机验证码登录后，只看自己账号名下的问答记录，别人看不到你的，你也看不到别人的。
+把同一个问题同时发给 9 家 AI 窗口，各家回答并排对比，再由一位你自选的裁判通读全部回答、给出综合答案（默认 DeepSeek Harness）。打开链接不用登录就能看到完整界面和虚构预览示例；用邮箱或手机验证码登录后，只看自己账号名下的问答记录，别人看不到你的，你也看不到别人的。
 
-AI Round Table: ask one question across 9 AI windows at once, compare their answers side by side, and let a referee (DeepSeek Harness) read them all and write one synthesized answer. Open the link without logging in to see the full interface with fictional preview samples; log in with an email or phone verification code to see only the Q&A records under your own account — others cannot see yours, and you cannot see theirs.
+AI Round Table: ask one question across 9 AI windows at once, compare their answers side by side, and let a referee of your choice read them all and write one synthesized answer (DeepSeek Harness by default). Open the link without logging in to see the full interface with fictional preview samples; log in with an email or phone verification code to see only the Q&A records under your own account — others cannot see yours, and you cannot see theirs.
 
 - 打开地址 | Open: https://melinda-mel.github.io/ai-round-table/
 - 语言 | Language: 中文 / English
 
 ## 界面预览 | Screenshots
 
-一次提问，9 家回答并排，裁判给出综合答案与差异对比。| One question, 9 answers side by side, with a referee summary and differences.
+一次提问，9 家回答并排，自选裁判给出综合答案与差异对比。| One question, 9 answers side by side, with a referee of your choice giving a summary and differences.
 
 <table>
   <tr>
@@ -29,7 +29,8 @@ AI Round Table: ask one question across 9 AI windows at once, compare their answ
 ## 能做什么 | What it does
 
 - **一次提问，9 家并排**：同一个问题同时发到 Codex、豆包、DeepSeek Harness、Claude、WorkBuddy、Antigravity、Muse、Grok、Grok Bot，回答左右排列，一眼看出谁说得更好。| **One question, 9 answers side by side**: send the same question to Codex, Doubao, DeepSeek Harness, Claude, WorkBuddy, Antigravity, Muse, Grok and Grok Bot; compare them in one view.
-- **裁判综合**：DeepSeek Harness 通读全部回答，输出综合答案、差异小结、各家独有观点、分歧与共识。| **Referee summary**: DeepSeek Harness reads every answer and writes the synthesized answer, differences, each model's unique points, disagreements and consensus.
+- **裁判综合**：由你选一位裁判通读全部回答，输出综合答案、差异小结、各家独有观点、分歧与共识。| **Referee summary**: pick a referee to read every answer and write the synthesized answer, differences, each model's unique points, disagreements and consensus.
+- **裁判可自选**：裁判默认 DeepSeek Harness，也能在裁判下拉框里换成 Codex、豆包、Claude、WorkBuddy、Antigravity、Muse、Grok 中任意一家（Grok Bot 是代理型，不当裁判）；换裁判从下一轮生效。| **Choose your referee**: the referee defaults to DeepSeek Harness, but you can switch it in the dropdown to any of Codex, Doubao, Claude, WorkBuddy, Antigravity, Muse or Grok (Grok Bot is agent-type and can't referee); the change takes effect from the next round.
 - **追问与重试**：对某一轮继续追问，或单独让没答好的那家重跑，不用整轮重来。| **Follow-up & retry**: ask a follow-up, or re-run just the one model that missed — no need to restart the whole round.
 - **登录隔离**：邮箱或手机号 + 6 位验证码登录，国外也能用；每个人只看自己的记录。| **Private by login**: email or phone with a 6-digit one-time code, works worldwide; everyone sees only their own records.
 - **未登录先看**：不开账号也能看到完整界面和 2 轮虚构问答示例，点提问时才提示登录。| **Browse first**: no account needed to see the full UI and 2 fictional preview rounds; login is only prompted when you ask.
