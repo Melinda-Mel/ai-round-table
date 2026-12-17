@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>AI多窗口同步消息</title>
+<meta name="theme-color" content="#f5f6f5">
+<link rel="icon" href="data:,">
+<meta name="description" content="AI多窗口同步消息：打开即初始页，登录后只看自己的多窗口问答记录 | AI multi-window sync messages: initial page on open, own records after login">
+<style>
+  html,body{margin:0;height:100%;background:#f5f6f5;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#6b7370}
+  iframe{display:block;width:100%;height:100%;border:0;background:#f5f6f5}
+  .loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:14px;pointer-events:none;transition:opacity .25s}
+  .loading.gone{opacity:0}
+  .spin{width:22px;height:22px;border:2px solid #d7dcd9;border-top-color:#6b7370;border-radius:50%;animation:r .8s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  .fallback{position:fixed;left:0;right:0;bottom:10px;text-align:center;font-size:12px;pointer-events:none}
+  .fallback a{display:inline-block;padding:4px 12px;background:rgba(255,255,255,.92);border:1px solid #e2e7e4;border-radius:999px;color:#6b7370;text-decoration:none;pointer-events:auto}
+</style>
+</head>
+<body>
+<div class="loading" id="loading"><div class="spin"></div><div>正在打开…</div></div>
+<iframe id="board" src="https://agent-task-board-52988.app.workbuddy.host/ai-compare/?sharecode=VY7DMKBCMZ" title="AI多窗口同步消息" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
+<div class="fallback"><a href="https://agent-task-board-52988.app.workbuddy.host/ai-compare/?sharecode=VY7DMKBCMZ" target="_blank" rel="noopener">打不开或登录没反应？点这里直接打开</a></div>
+<script>
+  var TARGET = "https://agent-task-board-52988.app.workbuddy.host/ai-compare/?sharecode=VY7DMKBCMZ";
+  // Safari / iOS 内嵌浏览器会拦截 iframe 里的登录状态存储，这些浏览器直接整页跳到页面
+  var ua = navigator.userAgent;
+  if (/Safari/.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/.test(ua)) { location.replace(TARGET); }
+  var f = document.getElementById('board'), l = document.getElementById('loading');
+  f.addEventListener('load', function(){ l.classList.add('gone'); setTimeout(function(){ if (l.parentNode) l.remove(); }, 400); });
+  setTimeout(function(){ if (l.parentNode) l.classList.add('gone'); }, 6000);
+</script>
+</body>
+</html>
