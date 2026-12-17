@@ -988,9 +988,11 @@ function showApp(session){
   loadMyRounds();
 }
 
+let _loadingAt = 0;
 async function loadMyRounds(){
-  if(_isPreview || !authedUser || !cloud || _loading) return;
-  _loading = true;
+  if(_isPreview || !authedUser || !cloud) return;
+  if(_loading && Date.now() - _loadingAt < 7000) return;   // 上一次请求超过 7 秒还没回来：多半卡住了，重新发一次而不是干等
+  _loading = true; _loadingAt = Date.now();
   try{
     const { data, error } = await cloud.database.from("ai_snapshots").select("payload,updated_at").limit(1).maybeSingle();
     if(error) throw error;
