@@ -350,7 +350,6 @@ img{display:block}
 </div>
 <div class="toast" id="toast"></div>
 
-
 <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* ====================================================================== */
@@ -567,7 +566,11 @@ function _judgeJoin(a, b){
   return a + b;                                                      // 中文直接相连
 }
 function normalizeJudgeMd(src){
-  const raw = String(src||"").replace(/\r\n?/g, "\n");
+  // Claude 重算时旧回答会被折叠，界面树里残留「Message collapsed / Claude responded: …」占位，
+  // 抓取时会把它们连同旧的「综合答案」标题一起拼进来，导致同轮出现两个空标题。
+  const raw = String(src||"").replace(/\r\n?/g, "\n")
+    .replace(/^Message collapsed\s*$/gim, "")
+    .replace(/^Claude responded:[^\n]*$/gim, "");
   if(!raw.trim()) return raw;
   const strip = x => String(x||"").replace(/\*\*|__|`/g, "").replace(/^#{1,6}\s*/, "").trim();
   const bareOf = t => strip(t).replace(/^([-*+]|\d+[.)])\s+/, "").replace(/[：:]\s*$/, "").replace(/\s+/g, " ").trim();
@@ -607,8 +610,12 @@ function normalizeJudgeMd(src){
     for(const [re, md, name] of JUDGE_SECTIONS){ if(re.test(bare)){ hit = [md, name]; break; } }
     if(hit){
       flush();
-      if(out.length && out[out.length-1] !== "") out.push("");
-      out.push(hit[0]);
+      // 同一个标题连着出现、中间没有正文（旧回答折叠后残留的空壳）→ 只留一个标题
+      const dupEmpty = out.length && out[out.length-1] === hit[0];
+      if(!dupEmpty){
+        if(out.length && out[out.length-1] !== "") out.push("");
+        out.push(hit[0]);
+      }
       sec = hit[1]; cur = null;
       continue;
     }
@@ -830,6 +837,7 @@ function renderPanels(){
   rw.innerHTML = refereeHtml(r);
   bindPanelEvents();
 }
+
 function bindPanelEvents(){
   $$("[data-act]").forEach(btn=>{
     if(btn._bound) return; btn._bound = true;
