@@ -1,4 +1,8 @@
-# AI Round Table · AI多窗口同步消息
+<p align="center">
+  <img src="docs/logo.png" alt="AI Round Table 图标 · AI Round Table logo" width="180">
+</p>
+
+<h1 align="center">AI Round Table · AI多窗口同步消息</h1>
 
 把同一个问题同时发给 9 家 AI 窗口，各家回答并排对比，再由一位裁判（DeepSeek Harness）通读全部回答、给出综合答案。打开链接不用登录就能看到完整界面和虚构预览示例；用邮箱或手机验证码登录后，只看自己账号名下的问答记录，别人看不到你的，你也看不到别人的。
 
