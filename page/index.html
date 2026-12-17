@@ -920,6 +920,7 @@ let _isPreview = true;
 let _waiting = false;
 let _queuedAt = 0;
 let _sigAtQueue = "";
+let _newTopicPending = 0;   // 本地已清空、等电脑端确认新话题的时间戳（0=没有待确认）
 let otp = { mode:"email", pending:null, cooldown:0, timer:null };
 
 function fmtClock(v){
@@ -969,7 +970,7 @@ const SAMPLE_ROUNDS = [
 ];
 
 function showPreview(){
-  _isPreview = true; _waiting = false;
+  _isPreview = true; _waiting = false; _newTopicPending = 0;
   authedUser = null; VIEW_ROUND = null; renderedKey = ""; _lastSig = "";
   STATE.rounds = JSON.parse(JSON.stringify(SAMPLE_ROUNDS));
   STATE.current = null;
@@ -989,7 +990,7 @@ function showApp(session){
   $("#syncNote").hidden = false;
   $("#btnOpenLogin").hidden = true;
   $("#userBox").hidden = false; $("#btnUpload").hidden = false;
-  VIEW_ROUND = null; renderedKey = ""; _lastSig = ""; _waiting = false;
+  VIEW_ROUND = null; renderedKey = ""; _lastSig = ""; _waiting = false; _newTopicPending = 0;
   STATE.rounds = [];
   $("#panels").innerHTML = ""; $("#refereeWrap").innerHTML = ""; $("#roundTabs").style.display = "none"; $("#qline").style.display = "none";
   setStamp("读取中…", "");
@@ -1008,7 +1009,20 @@ async function loadMyRounds(){
     const payload = (data && data.payload) || {};
     const rs = Array.isArray(payload.rounds) ? payload.rounds : [];
     const sig = JSON.stringify(rs);
-    if(sig !== _lastSig){
+    // 刚点过新话题：本地已经立刻清空了，别让云端的旧快照把旧消息闪回来。
+    // 云端真正变空、或超过 30 秒电脑端还没执行（可能没开机）时，才恢复正常渲染。
+    let _skipRender = false;
+    if(_newTopicPending){
+      if(rs.length && (Date.now() - _newTopicPending < 30000)){
+        _lastSig = sig;
+        _waiting = false;
+        setStamp("已清空 · 等待电脑端确认新话题", "warn");
+        _skipRender = true;   // 保持本地空状态，不让旧快照闪回
+      }else{
+        _newTopicPending = 0;   // 云端已同步空状态（或已超时），解除屏蔽
+      }
+    }
+    if(!_skipRender && sig !== _lastSig){
       const prevLatest = latestRound() ? latestRound().id : null;
       _lastSig = sig;
       if(_waiting && sig !== _sigAtQueue) _waiting = false;
@@ -1019,9 +1033,11 @@ async function loadMyRounds(){
       renderedKey = "";
       renderAll();
     }
-    if(_waiting) setStamp("已发送，等待电脑端回答…", "warn");
-    else if(rs.length) setStamp("已同步 · " + (fmtClock(data && data.updated_at) || "刚刚"), "ok");
-    else setStamp("还没有记录", "warn");
+    if(!_skipRender){
+      if(_waiting) setStamp("已发送，等待电脑端回答…", "warn");
+      else if(rs.length) setStamp("已同步 · " + (fmtClock(data && data.updated_at) || "刚刚"), "ok");
+      else setStamp("还没有记录", "warn");
+    }
   }catch(e){
     setStamp("读取失败，稍后自动重试", "bad");
   }
@@ -1242,7 +1258,7 @@ async function post(url, body){
   try{
     const { error } = await cloud.database.from("ai_requests").insert({ owner_id: owner, action, payload });
     if(error) return { ok:false, error:"发送失败：" + (error.message || "未知错误") };
-    if(action === "new_topic"){ toast("已发给电脑端：开一个新话题"); return { ok:true }; }
+    if(action === "new_topic"){ return { ok:true }; }   // 本地已立刻清空，提示由点击处统一弹
     _waiting = true; _queuedAt = Date.now(); _sigAtQueue = _lastSig;
     setStamp("已发送，等待电脑端回答…", "warn");
     if(action === "ask" || action === "followup") toast("已发给你电脑上的「AI多窗口同步消息」，稍等结果自动出现");
@@ -1327,8 +1343,18 @@ document.addEventListener("click", e=>{
   if(!e.target.closest || !e.target.closest(".judge-row")) closeJudgeMenu();
 });
 $("#newTopicBtn").addEventListener("click", ()=>{
-  if(rounds().length && !_isPreview){
-    post("/api/new_topic", {}).then(j=>{ if(j.ok){ VIEW_ROUND=null; renderedKey=""; toast("已通知电脑端开新话题，下一问各家会开新对话"); } else toast(j.error||"操作失败"); });
+  if(!_isPreview && rounds().length){
+    // 先在本地立刻清空到空状态，不等电脑端绕一圈回来——避免旧消息留在屏幕上
+    _newTopicPending = Date.now();
+    STATE.rounds = []; STATE.current = null;
+    VIEW_ROUND = null; renderedKey = ""; _waiting = false; _lastSig = "";
+    ATTACH = []; if($("#q")) $("#q").value = "";
+    renderAtt(); renderAll();
+    setStamp("已清空 · 正在通知电脑端开新话题", "warn");
+    post("/api/new_topic", {}).then(j=>{
+      if(j.ok) toast("已开新话题，下一问各家会开新对话");
+      else { _newTopicPending = 0; toast(j.error||"操作失败"); }
+    });
   } else if(_isPreview){
     post("/api/new_topic", {});
   }
